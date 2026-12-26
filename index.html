@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f4">
+    <title>Gather — every moment, found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Gather home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>gather<span class="brand-period">.</span></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link is-active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-link" data-view="album"><span class="nav-icon">▧</span>Event album</button>
+          <button class="nav-link" data-view="schedule"><span class="nav-icon">◷</span>Ceremony schedule</button>
+          <button class="nav-link" data-view="find"><span class="nav-icon">⌕</span>Find my photos</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon">✳</span>
+            <div><strong>Guest access, owner control</strong><p>The owner manages the album. Guests search with a selfie.</p></div>
+          </div>
+          <div class="sidebar-foot">A little more present.<br>A lot less scrolling.</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="local-badge"><span></span>Shared event server</span>
+            <button class="avatar" aria-label="Your profile">A</button>
+          </div>
+        </header>
+
+        <section class="view is-visible" id="view-overview">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR EVENT, ALL IN ONE PLACE</div>
+              <h1>Be there for the <em>moments.</em></h1>
+              <p class="page-intro">Every photo from your event, thoughtfully sorted. Find the ones you’re in without the endless scroll.</p>
+            </div>
+            <button class="button button-dark" data-action="create-event"><span class="plus">+</span> Create an album</button>
+          </div>
+
+          <div class="feature-strip">
+            <div class="feature-art" aria-hidden="true">
+              <div class="art-sun"></div><div class="art-arch"></div><div class="art-dot art-dot-one"></div><div class="art-dot art-dot-two"></div>
+              <div class="art-caption">the good<br>stuff, gathered</div>
+            </div>
+            <div class="feature-copy">
+              <span class="feature-kicker">A better kind of event album</span>
+              <h2>Your favorite faces.<br>Found in a flash.</h2>
+              <p>The owner gathers the photos and schedule. Guests share a link, upload a selfie, and get their moments back.</p>
+              <button class="text-button" data-view-link="find">See how it works <span>↗</span></button>
+            </div>
+            <div class="feature-steps">
+              <div class="mini-step"><span>01</span><div><strong>Make it yours</strong><p>Create an album and add event photos.</p></div></div>
+              <div class="mini-step"><span>02</span><div><strong>Set the scene</strong><p>Add the date and times for each ceremony.</p></div></div>
+              <div class="mini-step"><span>03</span><div><strong>Find your moments</strong><p>Choose a selfie and browse your matches.</p></div></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><div class="eyebrow">YOUR COLLECTION</div><h2>Event albums</h2></div>
+            <button class="button button-light" data-action="create-event">＋ New album</button>
+          </div>
+          <div id="overview-albums" class="album-grid"></div>
+        </section>
+
+        <section class="view" id="view-album">
+          <div class="event-access" id="event-access" hidden>
+            <span class="role-badge" id="event-role-label"></span>
+            <div class="access-actions"><button class="button button-light" id="claim-owner-button" data-action="claim-owner">I’m the owner</button><button class="button button-light" data-action="copy-event-link">Copy guest link</button><button class="button button-light" data-action="show-owner-key">Show owner key</button><button class="button button-danger" data-action="delete-event">Delete event</button></div>
+          </div>
+          <div class="view-heading">
+            <div><div class="eyebrow">YOUR COLLECTION</div><h1 id="album-title">Event album</h1><p class="page-intro" id="album-subtitle">A home for every moment.</p></div>
+            <div class="heading-actions"><button class="button button-light" data-view-link="schedule">View schedule</button><button class="button button-dark" id="upload-photos-button" data-action="upload-photos">＋ Add photos</button></div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><span class="stat-label">PHOTOS IN ALBUM</span><strong id="photo-count">0</strong><span class="stat-note">Your event, all together</span></div>
+            <div class="stat-card"><span class="stat-label">CEREMONY MOMENTS</span><strong id="ceremony-count">0</strong><span class="stat-note">Parts of the day, in order</span></div>
+            <div class="stat-card"><span class="stat-label">NEED A MOMENT?</span><strong class="stat-word">Find yours</strong><button class="stat-link" data-view-link="find">Search with a selfie <span>→</span></button></div>
+          </div>
+          <div class="album-toolbar"><div class="filter-label">MOMENTS <span id="moment-total">0 photos</span></div><select id="ceremony-filter" class="select-control" aria-label="Filter by ceremony"><option value="all">All moments</option></select></div>
+          <div id="photo-grid" class="photo-grid"></div>
+          <div id="photo-empty" class="empty-state compact-empty"><div class="empty-icon">▧</div><h3>Your album starts here</h3><p>Add event photos and we’ll group them by ceremony as you build your schedule.</p><button class="button button-dark" data-action="upload-photos">Add your first photos</button></div>
+        </section>
+
+        <section class="view" id="view-schedule">
+          <div class="view-heading">
+            <div><div class="eyebrow">A DAY IN CHAPTERS</div><h1>Ceremony schedule</h1><p class="page-intro">Add the moments that make up your event. Photos are matched to a ceremony by their capture date and time.</p></div>
+            <button class="button button-dark" id="add-ceremony-button" data-action="add-ceremony">＋ Add a ceremony</button>
+          </div>
+          <div id="schedule-event-note" class="inline-note"></div>
+          <div id="ceremony-list" class="ceremony-list"></div>
+          <div id="schedule-empty" class="empty-state"><div class="empty-icon">◷</div><h3>Give the day a little structure</h3><p>Add time windows for each ceremony or part of your event. Photos with matching timestamps will be sorted for you.</p><button class="button button-dark" data-action="add-ceremony">Add your first ceremony</button></div>
+          <div class="schedule-tip"><span>✳</span><p><strong>Photo times matter.</strong> Gather uses a photo’s EXIF capture time when available, or its file timestamp as a fallback. If a time is off, the owner can adjust it in the album and it will be re-sorted automatically.</p></div>
+        </section>
+
+        <section class="view" id="view-find">
+          <div class="view-heading">
+            <div><div class="eyebrow">YOUR MOMENTS, WITHOUT THE HUNT</div><h1>Find your photos.</h1><p class="page-intro">Choose a clear selfie and we’ll search the shared event album. Your selfie stays in this browser; only a temporary face signature is sent to the event server.</p></div>
+          </div>
+          <div class="find-layout">
+            <div class="find-card">
+              <div class="find-card-top"><span class="step-number">01</span><span class="privacy-pill">✳ Opt-in face search</span></div>
+              <div class="selfie-preview" id="selfie-preview"><div class="selfie-sparkle">✳</div><div class="selfie-outline"><span>☺</span></div><span class="selfie-label">A clear, front-facing selfie works best</span></div>
+              <input type="file" id="selfie-input" accept="image/*" hidden>
+              <button class="button button-light upload-selfie" id="choose-selfie">Choose a selfie</button>
+              <label class="consent-row"><input type="checkbox" id="consent-check"><span>I have permission to use this selfie. I agree to send its temporary face signature to this event’s server for matching.</span></label>
+              <button class="button button-dark find-submit" id="find-submit" disabled>Find my photos <span>→</span></button>
+              <div id="scan-status" class="scan-status" aria-live="polite"></div>
+              <div class="fine-print">The selfie image is not uploaded. Its face signature is sent for this search only and is not saved. Uploaded event photos and their face signatures are stored by the event server.</div>
+            </div>
+            <div class="find-aside">
+              <div class="aside-illustration" aria-hidden="true"><span class="aside-ring ring-a"></span><span class="aside-ring ring-b"></span><span class="aside-spark">✳</span><span class="aside-face">☺</span><span class="aside-small-dot"></span></div>
+              <div class="eyebrow">THAT’S THE WHOLE TRICK</div>
+              <h2>Less searching.<br>More <em>remembering.</em></h2>
+              <div class="find-benefits"><div><span>✓</span><p><strong>Your face, your choice</strong><br>Only search when you choose to.</p></div><div><span>✓</span><p><strong>Made for the whole day</strong><br>Matches are grouped by ceremony.</p></div><div><span>✓</span><p><strong>Keep the originals</strong><br>Browse and download your matched shots.</p></div></div>
+            </div>
+          </div>
+          <div id="matches-section" class="matches-section" hidden><div class="section-heading"><div><div class="eyebrow">YOUR LITTLE HIGHLIGHT REEL</div><h2>Photos you’re in</h2></div><span id="match-count" class="match-count"></span></div><div id="matches-grid" class="photo-grid"></div></div>
+        </section>
+
+        <footer class="page-footer"><span>Gather — a little more present.</span><span>Access by event link <span class="footer-spark">✳</span></span></footer>
+      </main>
+    </div>
+
+    <input type="file" id="photos-input" accept="image/*" multiple hidden>
+    <dialog id="event-dialog" class="app-dialog">
+      <form id="event-form" method="dialog">
+        <div class="dialog-top"><div><div class="eyebrow">A PLACE FOR EVERY MOMENT</div><h2>Create your album</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button></div>
+        <label class="field-label" for="event-name">Event name</label><input class="text-input" id="event-name" name="name" placeholder="e.g. Maya & Sam’s wedding" required maxlength="80">
+        <div class="field-pair"><div><label class="field-label" for="event-date">Event date</label><input class="text-input" id="event-date" name="date" type="date"></div><div><label class="field-label" for="event-place">Location <span class="optional">OPTIONAL</span></label><input class="text-input" id="event-place" name="place" placeholder="e.g. Palm House, London"></div></div>
+        <div class="dialog-note"><span>✳</span><p>Event photos are stored on this app server so guests can open the shared link. Keep the owner key private; it grants upload and schedule access.</p></div>
+        <div class="dialog-actions"><button type="button" class="button button-light" data-action="close-dialog">Cancel</button><button type="submit" class="button button-dark">Create album <span>→</span></button></div>
+      </form>
+    </dialog>
+    <dialog id="share-dialog" class="app-dialog">
+      <div class="dialog-top"><div><div class="eyebrow">YOUR ALBUM IS READY</div><h2>Share the event link</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button></div>
+      <p class="dialog-copy">Guests use this link to browse the album and find their photos. The owner key is for you only.</p>
+      <label class="field-label" for="guest-share-url">Guest link</label><div class="copy-field"><input class="text-input" id="guest-share-url" readonly><button class="button button-light" data-action="copy-event-link">Copy</button></div>
+      <label class="field-label" for="owner-key-display">Owner key <span class="optional">KEEP PRIVATE</span></label><div class="copy-field"><input class="text-input" id="owner-key-display" readonly><button class="button button-light" data-action="copy-owner-key">Copy</button></div>
+      <div class="dialog-note"><span>!</span><p>Anyone with the owner key can add or delete photos and change the schedule. For this testing version, share links only over a trusted network.</p></div>
+      <div class="dialog-actions"><button type="button" class="button button-dark" data-action="close-dialog">Done</button></div>
+    </dialog>
+    <dialog id="owner-access-dialog" class="app-dialog">
+      <form id="owner-access-form" method="dialog">
+        <div class="dialog-top"><div><div class="eyebrow">OWNER ACCESS</div><h2>Manage this event</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button></div>
+        <p class="dialog-copy">Enter the private owner key you received when this event album was created.</p>
+        <label class="field-label" for="owner-access-key">Owner key</label><input class="text-input" id="owner-access-key" name="ownerKey" autocomplete="off" required>
+        <div class="dialog-actions"><button type="button" class="button button-light" data-action="close-dialog">Cancel</button><button type="submit" class="button button-dark">Verify key <span>→</span></button></div>
+      </form>
+    </dialog>
+    <dialog id="ceremony-dialog" class="app-dialog">
+      <form id="ceremony-form" method="dialog">
+        <div class="dialog-top"><div><div class="eyebrow">CHAPTERS IN YOUR DAY</div><h2>Add a ceremony</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close">×</button></div>
+        <label class="field-label" for="ceremony-name">Ceremony or moment</label><input class="text-input" id="ceremony-name" name="name" placeholder="e.g. The reception" required maxlength="60">
+        <label class="field-label">When does it happen?</label>
+        <div class="field-pair ceremony-time-fields"><div><label class="sub-label" for="ceremony-start">Starts</label><input class="text-input" id="ceremony-start" name="start" type="datetime-local" required></div><div><label class="sub-label" for="ceremony-end">Ends</label><input class="text-input" id="ceremony-end" name="end" type="datetime-local" required></div></div>
+        <div class="dialog-actions"><button type="button" class="button button-light" data-action="close-dialog">Cancel</button><button type="submit" class="button button-dark">Save ceremony <span>→</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

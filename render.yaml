@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: gather-album
+    runtime: docker
+    plan: 0.5c-512mb
+    healthCheckPath: /api/health
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: gather-data
+      mountPath: /var/lib/gather
+      sizeGB: 1
+    envVars:
+      - key: GATHER_DATA_DIR
+        value: /var/lib/gather
